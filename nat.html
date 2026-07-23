@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WATER POLLUTION - ปัญหามลพิษทางน้ำ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;600&family=Montserrat:wght@800;900&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #0b0f17;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            width: 0%;
+            z-index: 100;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        /* Background Image Container */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.25) contrast(1.1);
+            transition: opacity 0.8s ease, transform 10s ease-out;
+        }
+
+        .reading-mode .bg-image {
+            transform: scale(1.05);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(11, 15, 23, 0.85) 100%),
+                        linear-gradient(to top, rgba(11, 15, 23, 0.95) 0%, transparent 60%);
+        }
+
+        /* Ambient Glow Particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(56, 189, 248, 0.2);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            animation: float 8s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-30px) scale(1.2); opacity: 0.7; }
+        }
+
+        /* Header Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            background: linear-gradient(to bottom, rgba(11, 15, 23, 0.9), transparent);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-item {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #38bdf8;
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+        }
+
+        /* Hero Main Section Container */
+        .hero-section {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 10% 80px 10%;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-section.reading-mode {
+            align-items: flex-start;
+            justify-content: flex-start;
+            padding-top: 110px;
+        }
+
+        /* กลุ่มหัวข้อหลัก */
+        .title-group {
+            text-align: center;
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: left top;
+            margin-bottom: 30px;
+        }
+
+        .reading-mode .title-group {
+            text-align: left;
+            transform: scale(0.55);
+            margin-bottom: -10px;
+        }
+
+        .big-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.8rem, 7.5vw, 7rem);
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            line-height: 1.1;
+            user-select: none;
+        }
+
+        .sub-title-th {
+            font-family: 'Prompt', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+            font-weight: 400;
+            color: #38bdf8;
+            letter-spacing: 4px;
+            margin-top: 10px;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+        }
+
+        /* ปุ่ม READY */
+        .btn-action {
+            padding: 14px 45px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 50px;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+        }
+
+        .btn-action:hover {
+            background: #38bdf8;
+            color: #0b0f17;
+            border-color: #38bdf8;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.7);
+            transform: translateY(-3px);
+        }
+
+        .reading-mode .btn-action {
+            display: none;
+        }
+
+        /* โซนแสดงเนื้อหา Chapter */
+        .content-display {
+            display: none;
+            max-width: 900px;
+            width: 100%;
+            text-align: left;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .reading-mode .content-display {
+            display: block;
+        }
+
+        .chapter-title {
+            font-family: 'Mitr', sans-serif;
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 12px;
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+        }
+
+        .chapter-desc {
+            font-size: 1.1rem;
+            color: #f1f5f9;
+            line-height: 1.9;
+            white-space: pre-line;
+            font-weight: 300;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out 0.25s;
+        }
+
+        /* ปุ่มเปลี่ยน Chapter ด้านล่าง (Next / Prev Controls) */
+        .chapter-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.6s ease-out 0.4s;
+        }
+
+        .ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            background: rgba(56, 189, 248, 0.08);
+            color: #38bdf8;
+            font-family: 'Prompt', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .ctrl-btn:hover {
+            background: #38bdf8;
+            color: #0b0f17;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .ctrl-btn.btn-next {
+            margin-left: auto;
+            background: #38bdf8;
+            color: #0b0f17;
+            border-color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .ctrl-btn.btn-next:hover {
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.8);
+            background: #7dd3fc;
+        }
+
+        /* อนิเมชัน Fade In */
+        .animate-in .chapter-title,
+        .animate-in .chapter-desc,
+        .animate-in .chapter-controls {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 25px;
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-item {
+                font-size: 0.8rem;
+            }
+            .reading-mode .title-group {
+                transform: scale(0.7);
+            }
+            .content-display {
+                padding: 25px 20px;
+            }
+            .chapter-title {
+                font-size: 1.5rem;
+            }
+            .chapter-desc {
+                font-size: 0.98rem;
+            }
+            .ctrl-btn {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Line -->
+    <div id="progressBar" class="progress-bar"></div>
+
+    <!-- Background Image & Particles -->
+    <div class="bg-container">
+        <img id="bgImg" class="bg-image" src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600" alt="Water Background">
+        <div class="bg-overlay"></div>
+        
+        <!-- Ambient Particles -->
+        <div class="particle" style="width: 12px; height: 12px; top: 20%; left: 15%; animation-delay: 0s;"></div>
+        <div class="particle" style="width: 20px; height: 20px; top: 65%; left: 80%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 8px; height: 8px; top: 75%; left: 25%; animation-delay: 4s;"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo" onclick="resetToHome()">
+            WATER POLLUTION
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item" onclick="switchChapter('ch1', this)">Chapter 1</li>
+            <li class="nav-item" onclick="switchChapter('ch2', this)">Chapter 2</li>
+            <li class="nav-item" onclick="switchChapter('ch3', this)">Chapter 3</li>
+            <li class="nav-item" onclick="switchChapter('ch4', this)">Chapter 4</li>
+            <li class="nav-item" onclick="switchChapter('ch5', this)">Chapter 5</li>
+        </ul>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="heroSection" class="hero-section">
+        
+        <!-- กลุ่มหัวข้อหลัก -->
+        <div class="title-group">
+            <h1 class="big-title">WATER POLLUTION</h1>
+            <div class="sub-title-th">ปัญหามลพิษทางน้ำ</div>
+        </div>
+        
+        <!-- ปุ่ม READY บนหน้าแรก -->
+        <button id="btnRead" class="btn-action" onclick="startReading()">READY</button>
+
+        <!-- โซนแสดงเนื้อหา Chapter -->
+        <div id="contentDisplay" class="content-display">
+            <h2 id="chapTitle" class="chapter-title"></h2>
+            <p id="chapDesc" class="chapter-desc"></p>
+
+            <!-- ปุ่มเปลี่ยน Chapter ถัดไป / ย้อนกลับ -->
+            <div class="chapter-controls">
+                <button id="btnPrev" class="ctrl-btn" onclick="navigateChapter(-1)">
+                    <span>←</span> ย้อนกลับ
+                </button>
+                <button id="btnNext" class="ctrl-btn btn-next" onclick="navigateChapter(1)">
+                    ถัดไป <span>→</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const chapterKeys = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5'];
+        let currentChapterIndex = 0;
+
+        const chaptersData = {
+            ch1: {
+                bgImg: "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600",
+                title: "Chapter 1: น้ำเสีย (Wastewater)",
+                desc: `น้ำเสีย (Wastewater)
+คือน้ำทิ้งหรือน้ำที่ผ่านการใช้ประโยชน์จากกิจกรรมต่าง ๆ ในอาคารบ้านเรือน หรือโรงงานอุตสาหกรรม โดยมีสิ่งปนเปื้อนทำให้สมบัติของน้ำเปลี่ยนแปลงไปจากเดิม ดังนี้:
+
+1. การเปลี่ยนแปลงทางกายภาพ
+เช่น การมีสารแขวนลอยทำให้น้ำขุ่น เปลี่ยนสี หรือมีกลิ่นเหม็น
+
+2. การเปลี่ยนแปลงทางชีวภาพ
+เช่น การมีจุลินทรีย์ แบคทีเรีย หรือเชื้อโรคในน้ำมากเกินไป
+
+3. การเปลี่ยนแปลงทางเคมี
+เกิดจากสารอนินทรีย์หรือสารอินทรีย์ถูกปล่อยลงในน้ำ ทำให้น้ำมีสภาพเป็นกรดหรือด่างมากเกินไป`
+            },
+            ch2: {
+                bgImg: "https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=1600",
+                title: "Chapter 2: แหล่งที่มา/สาเหตุของน้ำเสีย",
+                desc: `แหล่งที่มาสำคัญของน้ำเสีย ได้แก่:
+
+1. น้ำเสียจากชุมชน
+เป็นน้ำจากการใช้ในชีวิตประจำวันของครัวเรือน มักเกิดการเน่าเสียจนส่งกลิ่นเหม็น ทำให้ออกซิเจนในน้ำลดลง และมีเชื้อโรคปนเปื้อน
+
+2. น้ำเสียจากโรงงานอุตสาหกรรม
+มีสมบัติแตกต่างกันออกไปตามประเภทของโรงงาน มักปนเปื้อนสารเคมี โลหะหนัก หรือความร้อน
+
+3. น้ำเสียจากการเกษตรกรรม
+เกิดจากการเพาะปลูก มักพบยาฆ่าแมลง ยาฆ่าวัชพืช และปุ๋ยเคมีปนมาในน้ำ ส่วนน้ำเสียจากการเลี้ยงสัตว์จะมีสารอินทรีย์เป็นหลัก`
+            },
+            ch3: {
+                bgImg: "https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=1600",
+                title: "Chapter 3: แนวทางการแก้ไขปัญหา",
+                desc: `แนวทางการแก้ไขและบำบัดน้ำเสีย:
+
+1. การบำบัดน้ำเสียล่วงหน้า (Treatment Process)
+กำหนดให้โรงงานอุตสาหกรรมและอาคารขนาดใหญ่ต้องมีระบบบำบัดน้ำเสียก่อนปล่อยลงสู่แม่น้ำลำคลอง
+
+2. การจัดการระดับครัวเรือน
+• ติดตั้งถังดักจับไขมันในบ้านเรือน
+• ลดการใช้สารเคมีอันตรายและผงซักฟอกที่มีฟอสเฟตสูง
+• ไม่ทิ้งขยะ เศษอาหาร หรือสิ่งปฏิกูลลงในแหล่งน้ำ
+
+3. การบังคับใช้กฎหมายและนโยบาย
+กำกับดูแลและเพิ่มบทลงโทษผู้ที่แอบปล่อยน้ำเสียโดยไม่ผ่านการบำบัด`
+            },
+            ch4: {
+                bgImg: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600",
+                title: "Chapter 4: ข้อคิด (Reflection)",
+                desc: `ข้อคิดและมุมมอง:
+
+"น้ำ คือ สายใยแห่งชีวิต"
+การเกิดมลพิษทางน้ำไม่ได้ส่งผลกระทบต่อสัตว์น้ำหรือระบบนิเวศเท่านั้น แต่สุดท้ายแล้วผลกระทบนั้นจะสะท้อนกลับมาสู่สุขภาพและคุณภาพชีวิตของมนุษย์เราเอง
+
+การอนุรักษ์แหล่งน้ำไม่ใช่หน้าที่ของคนใดคนหนึ่ง แต่เริ่มต้นได้ง่ายๆ จากตัวเราเอง เพียงแค่เปลี่ยนพฤติกรรมการใช้น้ำและการทิ้งขยะในชีวิตประจำวัน`
+            },
+            ch5: {
+                bgImg: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1600",
+                title: "Chapter 5: อ้างอิง (References)",
+                desc: `เอกสารและแหล่งข้อมูลอ้างอิง:
+
+1. ภาควิชาชีววิทยา คณะศิลปศาสตร์และวิทยาศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน. (ม.ป.ป.). มลพิษทางน้ำ (Water pollution) [เอกสารประกอบการสอน]. สืบค้นจาก https://bio.flas.kps.ku.ac.th/courses/201/waterpollution.pdf
+
+2. กรมควบคุมมลพิษ กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม. "ความรู้เรื่องน้ำเสียและระบบบำบัดน้ำเสีย."`
+            }
+        };
+
+        function startReading() {
+            const firstNav = document.querySelectorAll('.nav-item')[0];
+            switchChapter('ch1', firstNav);
+        }
+
+        function switchChapter(key, element) {
+            currentChapterIndex = chapterKeys.indexOf(key);
+            const data = chaptersData[key];
+
+            // ไฮไลต์ เมนู Header
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => item.classList.remove('active'));
+            if(element) {
+                element.classList.add('active');
+            } else if (navItems[currentChapterIndex]) {
+                navItems[currentChapterIndex].classList.add('active');
+            }
+
+            // เปลี่ยนภาพพื้นหลัง
+            document.getElementById('bgImg').src = data.bgImg;
+
+            // ย่อหัวข้อใหญ่
+            const heroSection = document.getElementById('heroSection');
+            heroSection.classList.add('reading-mode');
+
+            // อัปเดต Progress Bar
+            const progress = ((currentChapterIndex + 1) / chapterKeys.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            // อัปเดตข้อความปุ่มควบคุม (Prev / Next)
+            updateControlButtons();
+
+            // เล่นแอนิเมชันเปลี่ยนเนื้อหา
+            const contentDisplay = document.getElementById('contentDisplay');
+            contentDisplay.classList.remove('animate-in');
+
+            setTimeout(() => {
+                document.getElementById('chapTitle').innerText = data.title;
+                document.getElementById('chapDesc').innerText = data.desc;
+                contentDisplay.classList.add('animate-in');
+            }, 120);
+        }
+
+        // ฟังก์ชันเลื่อนหน้าผ่านปุ่ม ย้อนกลับ / ถัดไป
+        function navigateChapter(direction) {
+            const newIndex = currentChapterIndex + direction;
+
+            if (newIndex >= 0 && newIndex < chapterKeys.length) {
+                switchChapter(chapterKeys[newIndex]);
+            } else if (newIndex < 0) {
+                resetToHome();
+            } else if (newIndex >= chapterKeys.length) {
+                resetToHome(); // เมื่ออ่านจบ Chapter 5 แล้วกดถัดไป จะวนกลับหน้าหลัก
+            }
+        }
+
+        function updateControlButtons() {
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            // ปุ่ม Prev
+            if (currentChapterIndex === 0) {
+                btnPrev.innerHTML = `<span>←</span> หน้าแรก`;
+            } else {
+                btnPrev.innerHTML = `<span>←</span> ย้อนกลับ`;
+            }
+
+            // ปุ่ม Next
+            if (currentChapterIndex === chapterKeys.length - 1) {
+                btnNext.innerHTML = `เสร็จสิ้น <span>✓</span>`;
+            } else {
+                btnNext.innerHTML = `ถัดไป <span>→</span>`;
+            }
+        }
+
+        function resetToHome() {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const heroSection = document.getElementById('heroSection');
+            const contentDisplay = document.getElementById('contentDisplay');
+            
+            contentDisplay.classList.remove('animate-in');
+            heroSection.classList.remove('reading-mode');
+            document.getElementById('bgImg').src = chaptersData['ch1'].bgImg;
+            document.getElementById('progressBar').style.width = '0%';
+        }
+
+        // ระบบ Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            const heroSection = document.getElementById('heroSection');
+            const isReading = heroSection.classList.contains('reading-mode');
+
+            if (e.key === 'ArrowRight') {
+                if (!isReading) startReading();
+                else navigateChapter(1);
+            } else if (e.key === 'ArrowLeft') {
+                if (isReading) navigateChapter(-1);
+            } else if (e.key === 'Escape') {
+                resetToHome();
+            }
+        });
+    </script>
+</body>
+</html>
